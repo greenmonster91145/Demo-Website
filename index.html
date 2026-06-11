@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UrbanCarry — Carry Your Ambition</title>
+<meta name="description" content="Premium bags designed for modern professionals, travelers, and students. Shop UrbanCarry's exclusive collection of backpacks, laptop bags, travel bags and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0A0A0A;
+    --charcoal: #1C1C1C;
+    --grey: #6B6B6B;
+    --light-grey: #E8E8E8;
+    --off-white: #F5F5F5;
+    --white: #FFFFFF;
+    --gold: #C9A84C;
+    --gold-light: #E8C96B;
+    --gold-dark: #9A7A2A;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px;
+    height: 72px;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    transition: background 0.3s;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--white);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex; gap: 36px; list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-actions {
+    display: flex; align-items: center; gap: 20px;
+  }
+
+  .nav-icon {
+    color: rgba(255,255,255,0.75);
+    cursor: pointer;
+    transition: color 0.2s;
+    position: relative;
+  }
+
+  .nav-icon:hover { color: var(--gold); }
+
+  .cart-badge {
+    position: absolute; top: -6px; right: -8px;
+    background: var(--gold); color: var(--black);
+    font-size: 9px; font-weight: 700;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    height: 100vh; min-height: 700px;
+    background: var(--black);
+    overflow: hidden;
+    display: flex; align-items: center;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: 
+      linear-gradient(135deg, rgba(10,10,10,0.85) 0%, rgba(10,10,10,0.4) 50%, rgba(10,10,10,0.75) 100%),
+      url('https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=1600&q=80') center/cover no-repeat;
+    transform: scale(1.05);
+    transition: transform 8s ease-out;
+  }
+
+  .hero-bg.loaded { transform: scale(1); }
+
+  /* Gold diagonal slash — signature element */
+  .hero-slash {
+    position: absolute;
+    top: 0; right: 28%;
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent 0%, var(--gold) 30%, var(--gold) 70%, transparent 100%);
+    opacity: 0.5;
+    transform: skewX(-8deg);
+  }
+
+  .hero-slash::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -20px;
+    width: 40px; height: 100%;
+    background: linear-gradient(to bottom, transparent 0%, rgba(201,168,76,0.08) 30%, rgba(201,168,76,0.08) 70%, transparent 100%);
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 0 80px;
+    max-width: 720px;
+    animation: heroFadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes heroFadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 32px; height: 1px;
+    background: var(--gold);
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 7vw, 92px);
+    font-weight: 900;
+    line-height: 1.02;
+    color: var(--white);
+    margin-bottom: 24px;
+    letter-spacing: -1px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero p {
+    font-size: 17px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.7;
+    margin-bottom: 44px;
+    max-width: 460px;
+    font-weight: 300;
+    letter-spacing: 0.2px;
+  }
+
+  .hero-buttons {
+    display: flex; gap: 16px; flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    padding: 16px 36px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: none; cursor: pointer;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 10px;
+    transition: background 0.25s, transform 0.2s;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    padding: 16px 36px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: 1px solid rgba(255,255,255,0.35);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 10px;
+    transition: border-color 0.25s, color 0.25s, transform 0.2s;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  .hero-stats {
+    position: absolute;
+    bottom: 52px; left: 80px;
+    display: flex; gap: 48px;
+    z-index: 2;
+    animation: heroFadeUp 1.4s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .hero-stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px; font-weight: 700;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .hero-stat-number span { color: var(--gold); }
+
+  .hero-stat-label {
+    font-size: 10px; letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    margin-top: 4px;
+    font-weight: 500;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 48px; right: 48px;
+    z-index: 2;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 8px;
+    cursor: pointer;
+    animation: heroFadeUp 1.6s 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .hero-scroll-line {
+    width: 1px; height: 48px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 1.8s ease-in-out infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.1); }
+  }
+
+  .hero-scroll-text {
+    font-size: 9px; letter-spacing: 3px;
+    text-transform: uppercase; color: rgba(255,255,255,0.4);
+    writing-mode: vertical-rl;
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-bar {
+    background: var(--gold);
+    padding: 14px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .marquee-inner {
+    display: inline-flex; animation: marquee 25s linear infinite;
+  }
+
+  .marquee-inner span {
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--black);
+    padding: 0 36px;
+  }
+
+  .marquee-inner span::before {
+    content: '✦'; margin-right: 36px; opacity: 0.6;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 96px 80px; }
+
+  .section-eyebrow {
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .section-eyebrow::before {
+    content: '';
+    display: block; width: 24px; height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 54px);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--black);
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 16px; color: var(--grey);
+    line-height: 1.7; font-weight: 300;
+    max-width: 480px;
+  }
+
+  /* ── CATEGORIES ── */
+  .categories { background: var(--off-white); }
+
+  .categories-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 56px; flex-wrap: wrap; gap: 24px;
+  }
+
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto;
+    gap: 20px;
+  }
+
+  .cat-card {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--charcoal);
+    aspect-ratio: 4/3;
+  }
+
+  .cat-card:first-child {
+    grid-column: span 2;
+    aspect-ratio: auto;
+    min-height: 320px;
+  }
+
+  .cat-card-img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    display: block;
+  }
+
+  .cat-card:hover .cat-card-img { transform: scale(1.08); }
+
+  .cat-card-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,10,10,0.85) 0%, rgba(10,10,10,0.15) 60%, transparent 100%);
+    transition: background 0.3s;
+  }
+
+  .cat-card:hover .cat-card-overlay {
+    background: linear-gradient(to top, rgba(10,10,10,0.9) 0%, rgba(10,10,10,0.3) 60%, transparent 100%);
+  }
+
+  .cat-card-content {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 28px 28px 24px;
+    transform: translateY(4px);
+    transition: transform 0.3s;
+  }
+
+  .cat-card:hover .cat-card-content { transform: translateY(0); }
+
+  .cat-card-label {
+    font-size: 9px; letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600; margin-bottom: 6px;
+  }
+
+  .cat-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px; font-weight: 700;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .cat-card-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; letter-spacing: 2px;
+    text-transform: uppercase; font-weight: 600;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    transition: color 0.2s, gap 0.2s;
+  }
+
+  .cat-card:hover .cat-card-link { color: var(--gold); gap: 12px; }
+
+  /* ── BEST SELLERS ── */
+  .bestsellers-header {
+    display: flex; justify-content: space-between;
+    align-items: flex-end; margin-bottom: 52px;
+    flex-wrap: wrap; gap: 20px;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+  }
+
+  .product-card {
+    cursor: pointer;
+  }
+
+  .product-image-wrap {
+    position: relative;
+    background: var(--off-white);
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+
+  .product-img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .product-card:hover .product-img { transform: scale(1.06); }
+
+  .product-badge {
+    position: absolute; top: 16px; left: 16px;
+    background: var(--black);
+    color: var(--gold);
+    font-size: 9px; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 5px 10px;
+  }
+
+  .product-badge.sale { background: #c0392b; color: var(--white); }
+
+  .product-actions {
+    position: absolute; top: 16px; right: 16px;
+    display: flex; flex-direction: column; gap: 8px;
+    opacity: 0; transform: translateX(10px);
+    transition: opacity 0.3s, transform 0.3s;
+  }
+
+  .product-card:hover .product-actions {
+    opacity: 1; transform: translateX(0);
+  }
+
+  .product-action-btn {
+    width: 36px; height: 36px;
+    background: var(--white);
+    border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    transition: background 0.2s, color 0.2s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+
+  .product-action-btn:hover { background: var(--gold); }
+
+  .product-atc {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: var(--black);
+    color: var(--white);
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 13px;
+    border: none; cursor: pointer;
+    transform: translateY(100%);
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), background 0.2s;
+    width: 100%;
+  }
+
+  .product-card:hover .product-atc { transform: translateY(0); }
+  .product-atc:hover { background: var(--gold); color: var(--black); }
+
+  .product-name {
+    font-size: 15px; font-weight: 600;
+    color: var(--black); margin-bottom: 6px;
+    letter-spacing: 0.2px;
+  }
+
+  .product-rating {
+    display: flex; align-items: center; gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .stars { color: var(--gold); font-size: 12px; letter-spacing: 1px; }
+
+  .rating-count { font-size: 12px; color: var(--grey); }
+
+  .product-price {
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .price-current {
+    font-size: 17px; font-weight: 700;
+    color: var(--black);
+  }
+
+  .price-original {
+    font-size: 13px; color: var(--grey);
+    text-decoration: line-through;
+  }
+
+  .price-discount {
+    font-size: 11px; font-weight: 700;
+    color: #27ae60; letter-spacing: 0.5px;
+  }
+
+  /* ── WHY US ── */
+  .why-us { background: var(--black); }
+
+  .why-us .section-title { color: var(--white); }
+  .why-us .section-sub { color: rgba(255,255,255,0.5); }
+  .why-us .section-eyebrow { color: var(--gold); }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.08);
+    margin-top: 60px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .feature-item {
+    background: var(--black);
+    padding: 44px 36px;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .feature-item::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--gold);
+    transition: height 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .feature-item:hover { background: var(--charcoal); }
+  .feature-item:hover::before { height: 100%; }
+
+  .feature-icon {
+    font-size: 32px; margin-bottom: 20px;
+    display: block;
+  }
+
+  .feature-title {
+    font-size: 15px; font-weight: 700;
+    color: var(--white); margin-bottom: 10px;
+    letter-spacing: 0.3px;
+  }
+
+  .feature-desc {
+    font-size: 13px; color: rgba(255,255,255,0.45);
+    line-height: 1.7; font-weight: 300;
+  }
+
+  /* ── COLLECTIONS ── */
+  .collections { background: var(--white); }
+
+  .collections-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+    margin-top: 60px;
+  }
+
+  .collection-card {
+    position: relative; overflow: hidden;
+    min-height: 400px;
+    cursor: pointer;
+  }
+
+  .collection-bg {
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center;
+    transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .collection-card:hover .collection-bg { transform: scale(1.06); }
+
+  .collection-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(10,10,10,0.8) 0%, rgba(10,10,10,0.3) 100%);
+  }
+
+  .collection-content {
+    position: absolute;
+    bottom: 40px; left: 40px; right: 40px;
+  }
+
+  .collection-tag {
+    font-size: 9px; letter-spacing: 3px;
+    text-transform: uppercase; font-weight: 700;
+    color: var(--gold); margin-bottom: 10px;
+    display: block;
+  }
+
+  .collection-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px; font-weight: 700;
+    color: var(--white); margin-bottom: 6px;
+    line-height: 1.15;
+  }
+
+  .collection-sub {
+    font-size: 13px; color: rgba(255,255,255,0.55);
+    margin-bottom: 24px; font-weight: 300;
+  }
+
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--white); text-decoration: none;
+    border-bottom: 1px solid rgba(255,255,255,0.35);
+    padding-bottom: 4px;
+    transition: color 0.2s, border-color 0.2s, gap 0.2s;
+  }
+
+  .btn-ghost:hover {
+    color: var(--gold);
+    border-color: var(--gold);
+    gap: 14px;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { background: var(--off-white); }
+
+  .testimonials-header {
+    display: flex; justify-content: space-between;
+    align-items: flex-end; margin-bottom: 52px;
+    flex-wrap: wrap; gap: 20px;
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .testimonial-card {
+    background: var(--white);
+    padding: 36px;
+    border-bottom: 3px solid transparent;
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+    cursor: default;
+  }
+
+  .testimonial-card:hover {
+    border-color: var(--gold);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    transform: translateY(-4px);
+  }
+
+  .testimonial-stars {
+    color: var(--gold); font-size: 14px;
+    letter-spacing: 2px; margin-bottom: 20px;
+  }
+
+  .testimonial-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px; font-style: italic;
+    color: var(--black); line-height: 1.6;
+    margin-bottom: 28px;
+  }
+
+  .testimonial-author {
+    display: flex; align-items: center; gap: 14px;
+  }
+
+  .author-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    object-fit: cover; border: 2px solid var(--gold);
+  }
+
+  .author-name {
+    font-size: 14px; font-weight: 600; color: var(--black);
+    margin-bottom: 2px;
+  }
+
+  .author-role {
+    font-size: 11px; color: var(--grey);
+    letter-spacing: 0.5px;
+  }
+
+  /* ── NEWSLETTER ── */
+  .newsletter {
+    background: var(--charcoal);
+    padding: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+
+  .newsletter-left { max-width: 480px; }
+
+  .newsletter-eyebrow {
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .newsletter-eyebrow::before {
+    content: '';
+    display: block; width: 20px; height: 1px;
+    background: var(--gold);
+  }
+
+  .newsletter h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px; font-weight: 700;
+    color: var(--white); line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  .newsletter p {
+    font-size: 14px; color: rgba(255,255,255,0.5);
+    font-weight: 300; line-height: 1.6;
+  }
+
+  .newsletter-form {
+    display: flex; gap: 0;
+    flex: 1; max-width: 480px;
+    min-width: 280px;
+  }
+
+  .newsletter-input {
+    flex: 1;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-right: none;
+    color: var(--white);
+    padding: 16px 20px;
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .newsletter-input:focus {
+    border-color: var(--gold);
+  }
+
+  .newsletter-input::placeholder {
+    color: rgba(255,255,255,0.3);
+  }
+
+  .newsletter-btn {
+    background: var(--gold);
+    color: var(--black);
+    border: none; cursor: pointer;
+    padding: 16px 28px;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    font-family: 'Inter', sans-serif;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+
+  .newsletter-btn:hover { background: var(--gold-light); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black);
+    padding: 72px 80px 40px;
+    border-top: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 56px;
+  }
+
+  .footer-brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px; font-weight: 900;
+    color: var(--white); letter-spacing: 2px;
+    text-transform: uppercase; margin-bottom: 16px;
+  }
+
+  .footer-brand-name span { color: var(--gold); }
+
+  .footer-desc {
+    font-size: 13px; color: rgba(255,255,255,0.4);
+    line-height: 1.8; font-weight: 300; max-width: 280px;
+    margin-bottom: 28px;
+  }
+
+  .footer-socials {
+    display: flex; gap: 14px;
+  }
+
+  .social-btn {
+    width: 38px; height: 38px;
+    border: 1px solid rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; cursor: pointer; text-decoration: none;
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+  }
+
+  .social-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(201,168,76,0.08);
+  }
+
+  .footer-col-title {
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--white); margin-bottom: 24px;
+  }
+
+  .footer-links { list-style: none; }
+
+  .footer-links li {
+    margin-bottom: 12px;
+  }
+
+  .footer-links a {
+    font-size: 13px; color: rgba(255,255,255,0.4);
+    text-decoration: none; font-weight: 300;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding-top: 28px;
+    display: flex;
+    justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 16px;
+  }
+
+  .footer-copy {
+    font-size: 12px; color: rgba(255,255,255,0.25);
+    letter-spacing: 0.5px;
+  }
+
+  .footer-payments {
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .payment-badge {
+    background: rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.5);
+    font-size: 9px; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase;
+    padding: 5px 10px;
+  }
+
+  /* ── VIEW ALL LINK ── */
+  .view-all {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--black); text-decoration: none;
+    border-bottom: 1px solid var(--black);
+    padding-bottom: 3px;
+    transition: color 0.2s, border-color 0.2s, gap 0.2s;
+  }
+
+  .view-all:hover { color: var(--gold); border-color: var(--gold); gap: 12px; }
+
+  /* ── MOBILE NAV TOGGLE ── */
+  .nav-hamburger {
+    display: none;
+    flex-direction: column; gap: 5px;
+    cursor: pointer; padding: 4px;
+  }
+
+  .nav-hamburger span {
+    display: block; width: 24px; height: 1.5px;
+    background: var(--white); transition: all 0.3s;
+  }
+
+  /* ── BANNER ── */
+  .promo-bar {
+    background: var(--gold);
+    padding: 10px 20px;
+    text-align: center;
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--black);
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1001;
+  }
+
+  nav { top: 38px; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1100px) {
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 900px) {
+    section { padding: 72px 32px; }
+    .hero-content { padding: 0 32px; }
+    .hero-stats { left: 32px; bottom: 32px; gap: 32px; }
+    .categories-grid { grid-template-columns: 1fr 1fr; }
+    .cat-card:first-child { grid-column: span 2; }
+    .features-grid { grid-template-columns: 1fr 1fr; }
+    .collections-grid { grid-template-columns: 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .nav-hamburger { display: flex; }
+    footer { padding: 56px 32px 32px; }
+    .newsletter { padding: 56px 32px; }
+  }
+
+  @media (max-width: 600px) {
+    section { padding: 56px 20px; }
+    .hero-content { padding: 0 20px; }
+    .categories-grid { grid-template-columns: 1fr; }
+    .cat-card:first-child { grid-column: span 1; }
+    .products-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+    .features-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .newsletter { padding: 44px 20px; }
+    footer { padding: 48px 20px 28px; }
+    .hero-stats { display: none; }
+    .hero-scroll { display: none; }
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+  .reveal-delay-5 { transition-delay: 0.5s; }
+</style>
+</head>
+<body>
+
+<!-- Promo Bar -->
+<div class="promo-bar">
+  🚚 Free Shipping Across India on Orders Above ₹1,999 &nbsp;|&nbsp; Use Code <strong>URBAN10</strong> for 10% Off
+</div>
+
+<!-- Navigation -->
+<nav>
+  <a href="#" class="nav-logo">Urban<span>Carry</span></a>
+  <ul class="nav-links">
+    <li><a href="#">Shop</a></li>
+    <li><a href="#">Collections</a></li>
+    <li><a href="#">New In</a></li>
+    <li><a href="#">Sale</a></li>
+    <li><a href="#">About</a></li>
+  </ul>
+  <div class="nav-actions">
+    <div class="nav-icon">🔍</div>
+    <div class="nav-icon">♡</div>
+    <div class="nav-icon" style="position:relative;">
+      🛒
+      <span class="cart-badge">2</span>
+    </div>
+    <div class="nav-icon" style="font-size:13px; letter-spacing:0.5px; color:rgba(255,255,255,0.6);">IN</div>
+    <div class="nav-hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-slash"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">New Collection 2025</div>
+    <h1>Carry Your<br><em>Ambition.</em></h1>
+    <p>Premium bags crafted for the modern professional. From boardrooms to mountain trails — built to keep up with every version of you.</p>
+    <div class="hero-buttons">
+      <a href="#" class="btn-primary">Shop Now →</a>
+      <a href="#" class="btn-secondary">Explore Collection</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="hero-stat-number">50K<span>+</span></div>
+      <div class="hero-stat-label">Happy Customers</div>
+    </div>
+    <div>
+      <div class="hero-stat-number">200<span>+</span></div>
+      <div class="hero-stat-label">Styles Available</div>
+    </div>
+    <div>
+      <div class="hero-stat-number">4.8<span>★</span></div>
+      <div class="hero-stat-label">Average Rating</div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <div class="hero-scroll-text">Scroll</div>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee-bar">
+  <div class="marquee-inner">
+    <span>Laptop Bags</span>
+    <span>Travel Bags</span>
+    <span>Backpacks</span>
+    <span>Gym Bags</span>
+    <span>Leather Bags</span>
+    <span>Business Bags</span>
+    <span>Duffel Bags</span>
+    <span>Tote Bags</span>
+    <span>Messenger Bags</span>
+    <span>Laptop Bags</span>
+    <span>Travel Bags</span>
+    <span>Backpacks</span>
+    <span>Gym Bags</span>
+    <span>Leather Bags</span>
+    <span>Business Bags</span>
+    <span>Duffel Bags</span>
+    <span>Tote Bags</span>
+    <span>Messenger Bags</span>
+  </div>
+</div>
+
+<!-- Categories -->
+<section class="categories">
+  <div class="categories-header">
+    <div>
+      <div class="section-eyebrow">Browse By Category</div>
+      <h2 class="section-title">Find Your<br>Perfect Carry</h2>
+    </div>
+    <a href="#" class="view-all">All Categories →</a>
+  </div>
+  <div class="categories-grid">
+    <div class="cat-card reveal">
+      <img class="cat-card-img" src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=900&q=75" alt="Laptop Bags" loading="lazy">
+      <div class="cat-card-overlay"></div>
+      <div class="cat-card-content">
+        <div class="cat-card-label">Most Popular</div>
+        <div class="cat-card-title">Laptop Bags</div>
+        <a href="#" class="cat-card-link">Shop Collection →</a>
+      </div>
+    </div>
+    <div class="cat-card reveal reveal-delay-1">
+      <img class="cat-card-img" src="https://images.unsplash.com/photo-1574716521498-db61fcfc0b7d?w=600&q=75" alt="Travel Bags" loading="lazy">
+      <div class="cat-card-overlay"></div>
+      <div class="cat-card-content">
+        <div class="cat-card-label">Bestseller</div>
+        <div class="cat-card-title">Travel Bags</div>
+        <a href="#" class="cat-card-link">Shop Collection →</a>
+      </div>
+    </div>
+    <div class="cat-card reveal reveal-delay-2">
+      <img class="cat-card-img" src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=75" alt="Backpacks" loading="lazy">
+      <div class="cat-card-overlay"></div>
+      <div class="cat-card-content">
+        <div class="cat-card-label">New In</div>
+        <div class="cat-card-title">Backpacks</div>
+        <a href="#" class="cat-card-link">Shop Collection →</a>
+      </div>
+    </div>
+    <div class="cat-card reveal reveal-delay-1">
+      <img class="cat-card-img" src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=600&q=75" alt="Gym Bags" loading="lazy">
+      <div class="cat-card-overlay"></div>
+      <div class="cat-card-content">
+        <div class="cat-card-label">Active</div>
+        <div class="cat-card-title">Gym Bags</div>
+        <a href="#" class="cat-card-link">Shop Collection →</a>
+      </div>
+    </div>
+    <div class="cat-card reveal reveal-delay-2">
+      <img class="cat-card-img" src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=75" alt="Leather Bags" loading="lazy">
+      <div class="cat-card-overlay"></div>
+      <div class="cat-card-content">
+        <div class="cat-card-label">Premium</div>
+        <div class="cat-card-title">Leather Bags</div>
+        <a href="#" class="cat-card-link">Shop Collection →</a>
+      </div>
+    </div>
+    <div class="cat-card reveal reveal-delay-3">
+      <img class="cat-card-img" src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=600&q=75" alt="Messenger Bags" loading="lazy">
+      <div class="cat-card-overlay"></div>
+      <div class="cat-card-content">
+        <div class="cat-card-label">Urban</div>
+        <div class="cat-card-title">Messenger Bags</div>
+        <a href="#" class="cat-card-link">Shop Collection →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Best Sellers -->
+<section>
+  <div class="bestsellers-header">
+    <div>
+      <div class="section-eyebrow reveal">Bestsellers</div>
+      <h2 class="section-title reveal">Most Loved<br>This Season</h2>
+    </div>
+    <a href="#" class="view-all reveal">View All Products →</a>
+  </div>
+  <div class="products-grid">
+    <!-- Product 1 -->
+    <div class="product-card reveal">
+      <div class="product-image-wrap">
+        <img class="product-img" src="https://images.unsplash.com/photo-1547949003-9792a18a2601?w=600&q=75" alt="Executive Pro Laptop Bag" loading="lazy">
+        <div class="product-badge">Bestseller</div>
+        <div class="product-actions">
+          <button class="product-action-btn" title="Add to Wishlist">♡</button>
+          <button class="product-action-btn" title="Quick View">⊙</button>
+        </div>
+        <button class="product-atc">Add to Cart</button>
+      </div>
+      <div class="product-name">Executive Pro Laptop Bag</div>
+      <div class="product-rating">
+        <span class="stars">★★★★★</span>
+        <span class="rating-count">(248)</span>
+      </div>
+      <div class="product-price">
+        <span class="price-current">₹3,499</span>
+        <span class="price-original">₹5,999</span>
+        <span class="price-discount">42% off</span>
+      </div>
+    </div>
+    <!-- Product 2 -->
+    <div class="product-card reveal reveal-delay-1">
+      <div class="product-image-wrap">
+        <img class="product-img" src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=75" alt="Urban Trek Backpack" loading="lazy">
+        <div class="product-badge sale">Sale</div>
+        <div class="product-actions">
+          <button class="product-action-btn" title="Add to Wishlist">♡</button>
+          <button class="product-action-btn" title="Quick View">⊙</button>
+        </div>
+        <button class="product-atc">Add to Cart</button>
+      </div>
+      <div class="product-name">Urban Trek Backpack 30L</div>
+      <div class="product-rating">
+        <span class="stars">★★★★★</span>
+        <span class="rating-count">(186)</span>
+      </div>
+      <div class="product-price">
+        <span class="price-current">₹2,799</span>
+        <span class="price-original">₹4,499</span>
+        <span class="price-discount">38% off</span>
+      </div>
+    </div>
+    <!-- Product 3 -->
+    <div class="product-card reveal reveal-delay-2">
+      <div class="product-image-wrap">
+        <img class="product-img" src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=75" alt="Milano Leather Tote" loading="lazy">
+        <div class="product-badge" style="background:var(--gold);color:var(--black);">Premium</div>
+        <div class="product-actions">
+          <button class="product-action-btn" title="Add to Wishlist">♡</button>
+          <button class="product-action-btn" title="Quick View">⊙</button>
+        </div>
+        <button class="product-atc">Add to Cart</button>
+      </div>
+      <div class="product-name">Milano Genuine Leather Tote</div>
+      <div class="product-rating">
+        <span class="stars">★★★★★</span>
+        <span class="rating-count">(94)</span>
+      </div>
+      <div class="product-price">
+        <span class="price-current">₹7,999</span>
+        <span class="price-original">₹12,000</span>
+        <span class="price-discount">33% off</span>
+      </div>
+    </div>
+    <!-- Product 4 -->
+    <div class="product-card reveal reveal-delay-3">
+      <div class="product-image-wrap">
+        <img class="product-img" src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=600&q=75" alt="Performance Gym Duffel" loading="lazy">
+        <div class="product-actions">
+          <button class="product-action-btn" title="Add to Wishlist">♡</button>
+          <button class="product-action-btn" title="Quick View">⊙</button>
+        </div>
+        <button class="product-atc">Add to Cart</button>
+      </div>
+      <div class="product-name">Performance Gym Duffel</div>
+      <div class="product-rating">
+        <span class="stars">★★★★☆</span>
+        <span class="rating-count">(132)</span>
+      </div>
+      <div class="product-price">
+        <span class="price-current">₹2,199</span>
+        <span class="price-original">₹3,499</span>
+        <span class="price-discount">37% off</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why Us -->
+<section class="why-us">
+  <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:24px; margin-bottom:0;">
+    <div>
+      <div class="section-eyebrow reveal">Why UrbanCarry</div>
+      <h2 class="section-title reveal">Built for the Way<br>You <em style="font-style:italic; color:var(--gold);">Actually</em> Live</h2>
+    </div>
+    <p class="section-sub reveal" style="color:rgba(255,255,255,0.4);">Every detail engineered for the demands of modern life — from your morning commute to your next destination.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-item reveal">
+      <span class="feature-icon">🏅</span>
+      <div class="feature-title">Premium Materials</div>
+      <div class="feature-desc">Water-resistant ballistic nylon and hand-selected genuine leather. Built to age beautifully.</div>
+    </div>
+    <div class="feature-item reveal reveal-delay-1">
+      <span class="feature-icon">📐</span>
+      <div class="feature-title">Smart Organization</div>
+      <div class="feature-desc">Dedicated compartments for your laptop, tablet, chargers, and everyday essentials. Everything in its place.</div>
+    </div>
+    <div class="feature-item reveal reveal-delay-2">
+      <span class="feature-icon">🎒</span>
+      <div class="feature-title">Ergonomic Comfort</div>
+      <div class="feature-desc">Contoured shoulder straps and back panels designed for hours of carry — even on your heaviest days.</div>
+    </div>
+    <div class="feature-item reveal reveal-delay-1">
+      <span class="feature-icon">🛡️</span>
+      <div class="feature-title">1-Year Warranty</div>
+      <div class="feature-desc">Every UrbanCarry product is backed by a full replacement warranty. We stand behind our craft.</div>
+    </div>
+    <div class="feature-item reveal reveal-delay-2">
+      <span class="feature-icon">🚚</span>
+      <div class="feature-title">Pan-India Delivery</div>
+      <div class="feature-desc">Fast, tracked shipping across all 28 states. Most orders arrive within 3–5 business days.</div>
+    </div>
+    <div class="feature-item reveal reveal-delay-3">
+      <span class="feature-icon">🔒</span>
+      <div class="feature-title">Secure Checkout</div>
+      <div class="feature-desc">UPI, cards, net banking, wallets, and COD. 256-bit encryption on every transaction.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Collections -->
+<section class="collections">
+  <div>
+    <div class="section-eyebrow reveal">Featured Collections</div>
+    <h2 class="section-title reveal">Curated for<br>Every Journey</h2>
+  </div>
+  <div class="collections-grid">
+    <div class="collection-card reveal">
+      <div class="collection-bg" style="background-image:url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=900&q=75')"></div>
+      <div class="collection-overlay"></div>
+      <div class="collection-content">
+        <span class="collection-tag">For Professionals</span>
+        <div class="collection-title">Business<br>Collection</div>
+        <div class="collection-sub">Boardroom-ready bags that work as hard as you do.</div>
+        <a href="#" class="btn-ghost">Explore Collection →</a>
+      </div>
+    </div>
+    <div class="collection-card reveal reveal-delay-1">
+      <div class="collection-bg" style="background-image:url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=75')"></div>
+      <div class="collection-overlay"></div>
+      <div class="collection-content">
+        <span class="collection-tag">For Wanderers</span>
+        <div class="collection-title">Travel<br>Collection</div>
+        <div class="collection-sub">From carry-on weekenders to expedition-grade packs.</div>
+        <a href="#" class="btn-ghost">Explore Collection →</a>
+      </div>
+    </div>
+    <div class="collection-card reveal">
+      <div class="collection-bg" style="background-image:url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=900&q=75')"></div>
+      <div class="collection-overlay"></div>
+      <div class="collection-content">
+        <span class="collection-tag">For Students</span>
+        <div class="collection-title">Student<br>Collection</div>
+        <div class="collection-sub">Smart, stylish, built for campus life and beyond.</div>
+        <a href="#" class="btn-ghost">Explore Collection →</a>
+      </div>
+    </div>
+    <div class="collection-card reveal reveal-delay-1">
+      <div class="collection-bg" style="background-image:url('https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=900&q=75')"></div>
+      <div class="collection-overlay"></div>
+      <div class="collection-content">
+        <span class="collection-tag">Luxury</span>
+        <div class="collection-title">Premium Leather<br>Collection</div>
+        <div class="collection-sub">Full-grain leather pieces that last a lifetime.</div>
+        <a href="#" class="btn-ghost">Explore Collection →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials">
+  <div class="testimonials-header">
+    <div>
+      <div class="section-eyebrow reveal">Customer Stories</div>
+      <h2 class="section-title reveal">What Our Customers<br>Are Saying</h2>
+    </div>
+    <div class="reveal" style="display:flex; align-items:center; gap:6px;">
+      <span style="font-family:'Playfair Display',serif; font-size:40px; font-weight:700; color:var(--black);">4.8</span>
+      <div>
+        <div style="color:var(--gold); font-size:16px; letter-spacing:2px;">★★★★★</div>
+        <div style="font-size:12px; color:var(--grey);">from 12,000+ reviews</div>
+      </div>
+    </div>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"Finally a laptop bag that doesn't scream 'generic office supply'. The leather finish is stunning and the padding actually protects my MacBook."</p>
+      <div class="testimonial-author">
+        <img class="author-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=88&q=80" alt="Rohan M.">
+        <div>
+          <div class="author-name">Rohan Mehta</div>
+          <div class="author-role">Product Designer, Bangalore</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-1">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"Took the Urban Trek on a 3-week trip across Southeast Asia. Waterproof, organized, and comfortable on 8-hour days. Worth every rupee."</p>
+      <div class="testimonial-author">
+        <img class="author-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=88&q=80" alt="Priya S.">
+        <div>
+          <div class="author-name">Priya Sharma</div>
+          <div class="author-role">Content Creator, Mumbai</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-2">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"Bought the Executive Pro for client meetings. My clients always ask where I got it. Premium quality that makes a real first impression."</p>
+      <div class="testimonial-author">
+        <img class="author-avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=88&q=80" alt="Arjun K.">
+        <div>
+          <div class="author-name">Arjun Kapoor</div>
+          <div class="author-role">Startup Founder, Delhi</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<div class="newsletter">
+  <div class="newsletter-left">
+    <div class="newsletter-eyebrow">Join The Community</div>
+    <h2>Get 10% Off<br>Your First Order</h2>
+    <p>Subscribe for early access to new launches, exclusive member offers, and style guides from our team.</p>
+  </div>
+  <div class="newsletter-form">
+    <input class="newsletter-input" type="email" placeholder="Enter your email address">
+    <button class="newsletter-btn">Subscribe →</button>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">Urban<span>Carry</span></div>
+      <p class="footer-desc">Premium bags for professionals, travelers, students, and everyone in between. Designed in India. Built for the world.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn">in</a>
+        <a href="#" class="social-btn">ig</a>
+        <a href="#" class="social-btn">yt</a>
+        <a href="#" class="social-btn">fb</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Shop</div>
+      <ul class="footer-links">
+        <li><a href="#">All Products</a></li>
+        <li><a href="#">Laptop Bags</a></li>
+        <li><a href="#">Backpacks</a></li>
+        <li><a href="#">Travel Bags</a></li>
+        <li><a href="#">Leather Bags</a></li>
+        <li><a href="#">Gym Bags</a></li>
+        <li><a href="#">Sale</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-links">
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Wholesale</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Support</div>
+      <ul class="footer-links">
+        <li><a href="#">Track Order</a></li>
+        <li><a href="#">Returns & Exchanges</a></li>
+        <li><a href="#">Warranty Policy</a></li>
+        <li><a href="#">Size Guide</a></li>
+        <li><a href="#">FAQs</a></li>
+        <li><a href="#">WhatsApp Support</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 UrbanCarry. All rights reserved. Made with ♥ in India.</div>
+    <div class="footer-payments">
+      <span class="payment-badge">UPI</span>
+      <span class="payment-badge">Visa</span>
+      <span class="payment-badge">MC</span>
+      <span class="payment-badge">NetBanking</span>
+      <span class="payment-badge">COD</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Hero BG parallax + load
+  const heroBg = document.getElementById('heroBg');
+  setTimeout(() => heroBg.classList.add('loaded'), 100);
+
+  window.addEventListener('scroll', () => {
+    const scrolled = window.pageYOffset;
+    heroBg.style.transform = `scale(1) translateY(${scrolled * 0.3}px)`;
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Cart ATC feedback
+  document.querySelectorAll('.product-atc').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      const original = this.textContent;
+      this.textContent = '✓ Added!';
+      this.style.background = '#27ae60';
+      this.style.color = '#fff';
+      const badge = document.querySelector('.cart-badge');
+      badge.textContent = parseInt(badge.textContent) + 1;
+      setTimeout(() => {
+        this.textContent = original;
+        this.style.background = '';
+        this.style.color = '';
+      }, 1800);
+    });
+  });
+
+  // Newsletter
+  document.querySelector('.newsletter-btn').addEventListener('click', function() {
+    const input = document.querySelector('.newsletter-input');
+    if (input.value && input.value.includes('@')) {
+      this.textContent = '✓ You\'re In!';
+      this.style.background = '#27ae60';
+      input.value = '';
+      input.placeholder = 'Check your inbox for your discount code!';
+      setTimeout(() => {
+        this.textContent = 'Subscribe →';
+        this.style.background = '';
+      }, 3000);
+    }
+  });
+
+  // Smooth hero scroll
+  document.querySelector('.hero-scroll')?.addEventListener('click', () => {
+    document.querySelector('.marquee-bar').scrollIntoView({ behavior: 'smooth' });
+  });
+</script>
+</body>
+</html>
